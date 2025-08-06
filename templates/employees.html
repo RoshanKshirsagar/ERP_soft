@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employees</title>
+</head>
+<body>
+    <h1>Employees</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p style="color: green;">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <h3>Add Employee</h3>
+    <form method="POST" action="{{ url_for('add_employee') }}">
+        <input name="name" placeholder="Name" required>
+        <input name="role" placeholder="Role" required>
+        <input name="email" type="email" placeholder="Email" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <h3>Employee List</h3>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Name</th><th>Role</th><th>Email</th><th>Hire Date</th>
+        </tr>
+        {% for e in employees %}
+        <tr>
+            <td>{{ e.name }}</td>
+            <td>{{ e.role }}</td>
+            <td>{{ e.email }}</td>
+            <td>{{ e.hire_date.strftime('%Y-%m-%d') }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

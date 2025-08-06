@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Procurements</title>
+</head>
+<body>
+    <h1>Procurement Records</h1>
+    <a href="{{ url_for('add_procurement') }}">Add New Procurement</a>
+    <table border="1">
+        <tr>
+            <th>Item</th>
+            <th>Supplier</th>
+            <th>Quantity</th>
+            <th>Cost/Unit</th>
+            <th>Date</th>
+        </tr>
+        {% for p in procurements %}
+        <tr>
+            <td>{{ p.item_name }}</td>
+            <td>{{ p.supplier }}</td>
+            <td>{{ p.quantity }}</td>
+            <td>{{ p.cost_per_unit }}</td>
+            <td>{{ p.procurement_date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

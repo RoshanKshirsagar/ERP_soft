@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Sale</title>
+</head>
+<body>
+    <h1>Add New Sale</h1>
+    <form method="post">
+        <label>Customer:</label>
+        <select name="customer_id">
+            {% for customer in customers %}
+            <option value="{{ customer.id }}">{{ customer.name }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <label>Product Name:</label><br>
+        <input type="text" name="product_name"><br><br>
+
+        <label>Quantity:</label><br>
+        <input type="number" name="quantity"><br><br>
+
+        <label>Price:</label><br>
+        <input type="text" name="price"><br><br>
+
+        <label>Date:</label><br>
+        <input type="date" name="date"><br><br>
+
+        <input type="submit" value="Add Sale">
+    </form>
+</body>
+</html>

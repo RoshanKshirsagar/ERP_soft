@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Welcome, {{ user }}</h1>
+    <div>
+        <h2>Summary</h2>
+        <p>Total Leads: <span id="leadTotal"></span></p>
+        <p>New Leads: <span id="leadNew"></span></p>
+        <p>Contacted Leads: <span id="leadContacted"></span></p>
+        <p>Total Products: <span id="productTotal"></span></p>
+    </div>
+
+    <canvas id="leadChart" width="400" height="200"></canvas>
+
+    <ul>
+        <li><a href="{{ url_for('leads') }}">View Leads</a></li>
+        <li><a href="{{ url_for('inventory') }}">Inventory</a></li>
+        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+    </ul>
+
+    <script>
+        fetch('/dashboard/summary')
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById('leadTotal').textContent = data.total_leads;
+            document.getElementById('leadNew').textContent = data.new_leads;
+            document.getElementById('leadContacted').textContent = data.contacted_leads;
+            document.getElementById('productTotal').textContent = data.total_products;
+
+            new Chart(document.getElementById('leadChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['New', 'Contacted'],
+                    datasets: [{
+                        label: 'Leads by Status',
+                        data: [data.new_leads, data.contacted_leads],
+                        backgroundColor: ['#36a2eb', '#ffcd56']
+                    }]
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ERP Email Settings</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-5">
+    <div class="container">
+        <h2 class="mb-4">Email Report Settings</h2>
+        <form method="POST" class="mb-4">
+            <div class="row mb-3">
+                <label class="col-sm-3 col-form-label">Finance Report Schedule</label>
+                <div class="col-sm-3">
+                    <select name="finance_schedule" class="form-select">
+                        <option value="daily" {{ 'selected' if schedules.finance == 'daily' else '' }}>Daily</option>
+                        <option value="weekly" {{ 'selected' if schedules.finance == 'weekly' else '' }}>Weekly</option>
+                        <option value="monthly" {{ 'selected' if schedules.finance == 'monthly' else '' }}>Monthly</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label class="col-sm-3 col-form-label">Inventory Report Schedule</label>
+                <div class="col-sm-3">
+                    <select name="inventory_schedule" class="form-select">
+                        <option value="daily" {{ 'selected' if schedules.inventory == 'daily' else '' }}>Daily</option>
+                        <option value="weekly" {{ 'selected' if schedules.inventory == 'weekly' else '' }}>Weekly</option>
+                        <option value="monthly" {{ 'selected' if schedules.inventory == 'monthly' else '' }}>Monthly</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label class="col-sm-3 col-form-label">Sales Report Schedule</label>
+                <div class="col-sm-3">
+                    <select name="sales_schedule" class="form-select">
+                        <option value="daily" {{ 'selected' if schedules.sales == 'daily' else '' }}>Daily</option>
+                        <option value="weekly" {{ 'selected' if schedules.sales == 'weekly' else '' }}>Weekly</option>
+                        <option value="monthly" {{ 'selected' if schedules.sales == 'monthly' else '' }}>Monthly</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Schedule</button>
+        </form>
+
+        <h4>Send Test Email</h4>
+        <div class="d-flex gap-3">
+            <a href="{{ url_for('send_test_email', report='finance') }}" class="btn btn-outline-secondary">Finance</a>
+            <a href="{{ url_for('send_test_email', report='inventory') }}" class="btn btn-outline-secondary">Inventory</a>
+            <a href="{{ url_for('send_test_email', report='sales') }}" class="btn btn-outline-secondary">Sales</a>
+        </div>
+    </div>
+</body>
+</html>

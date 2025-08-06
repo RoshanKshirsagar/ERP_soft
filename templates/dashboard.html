@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ERP Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .summary-card { border: 1px solid #ccc; border-radius: 5px; padding: 10px; margin: 10px; display: inline-block; width: 180px; text-align: center; background: #f8f8f8; }
+        .charts { display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px; }
+        .chart-box { flex: 1; min-width: 300px; }
+    </style>
+</head>
+<body>
+    <h1>ERP Dashboard</h1>
+
+    <form method="post">
+        <label>Start Date: <input type="date" name="start_date" value="{{ start_date }}"></label>
+        <label>End Date: <input type="date" name="end_date" value="{{ end_date }}"></label>
+        <button type="submit">Filter</button>
+    </form>
+
+    <div class="summary">
+        <div class="summary-card">👨‍💼 Employees<br><strong>{{ total_employees }}</strong></div>
+        <div class="summary-card">💰 Sales<br><strong>${{ total_sales }}</strong></div>
+        <div class="summary-card">📦 Inventory<br><strong>{{ total_inventory }}</strong></div>
+        <div class="summary-card">🛒 Procurement<br><strong>${{ total_procurement }}</strong></div>
+        <div class="summary-card">📈 Income<br><strong>${{ income }}</strong></div>
+        <div class="summary-card">📉 Expense<br><strong>${{ expense }}</strong></div>
+    </div>
+
+    <div>
+        <form action="/dashboard/export/excel" method="post" style="display: inline;">
+            <input type="hidden" name="start_date" value="{{ start_date }}">
+            <input type="hidden" name="end_date" value="{{ end_date }}">
+            <button type="submit">Export to Excel</button>
+        </form>
+        <form action="/dashboard/export/pdf" method="post" style="display: inline;">
+            <input type="hidden" name="start_date" value="{{ start_date }}">
+            <input type="hidden" name="end_date" value="{{ end_date }}">
+            <button type="submit">Download PDF Chart</button>
+        </form>
+    </div>
+
+    <div class="charts">
+        <div class="chart-box">
+            <h3>Monthly Income vs Expense</h3>
+            <canvas id="barChart"></canvas>
+        </div>
+        <div class="chart-box">
+            <h3>Income vs Expense Distribution</h3>
+            <canvas id="pieChart"></canvas>
+        </div>
+        <div class="chart-box">
+            <h3>Top 5 Products</h3>
+            <canvas id="topProductsChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+        const months = {{ months | safe }};
+        const incomeData = {{ income_by_month | safe }};
+        const expenseData = {{ expense_by_month | safe }};
+
+        const barCtx = document.getElementById('barChart').getContext('2d');
+        new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: months.map(m => 'Month ' + m),
+                datasets: [
+                    { label: 'Income', data: incomeData, backgroundColor: 'green' },
+                    { label: 'Expense', data: expenseData, backgroundColor: 'red' }
+                ]
+            }
+        });
+
+        const pieCtx = document.getElementById('pieChart').getContext('2d');
+        new Chart(pieCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Income', 'Expense'],
+                datasets: [{
+                    data: [{{ income }}, {{ expense }}],
+                    backgroundColor: ['green', 'red']
+                }]
+            }
+        });
+
+        const topProductsCtx = document.getElementById('topProductsChart').getContext('2d');
+        new Chart(topProductsCtx, {
+            type: 'bar',
+            data: {
+                labels: {{ top_product_names | safe }},
+                datasets: [{
+                    label: 'Units Sold',
+                    data: {{ top_product_sales | safe }},
+                    backgroundColor: 'blue'
+                }]
+            }
+        });
+    </script>
+</body>
+</html>
+s

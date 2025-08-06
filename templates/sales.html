@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales</title>
+</head>
+<body>
+    <h1>Sales Records</h1>
+    <a href="{{ url_for('add_sale') }}">Add New Sale</a>
+    <table border="1">
+        <tr>
+            <th>Customer</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Date</th>
+        </tr>
+        {% for sale in sales %}
+        <tr>
+            <td>{{ customers[sale.customer_id] }}</td>
+            <td>{{ sale.product_name }}</td>
+            <td>{{ sale.quantity }}</td>
+            <td>{{ sale.price }}</td>
+            <td>{{ sale.date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

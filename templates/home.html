@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        header {
+            background-color: #007bff;
+            color: #fff;
+            padding: 20px;
+            font-size: 24px;
+        }
+        .container {
+            margin: 50px auto;
+            width: 80%;
+        }
+        .module-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
+            width: 180px;
+            transition: 0.3s;
+            text-decoration: none;
+            color: black;
+        }
+        .card:hover {
+            background-color: #007bff;
+            color: #fff;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <header>Welcome to ERP System</header>
+    <div class="container">
+        <h2>Modules</h2>
+        <div class="module-links">
+            <a class="card" href="/leads">CRM (Leads)</a>
+            <a class="card" href="/products">Inventory</a>
+            <a class="card" href="/employees">HR (Employees)</a>
+            <a class="card" href="/sales">Sales</a>
+            <a class="card" href="/transactions">Finance</a>
+        </div>
+    </div>
+</body>
+</html>

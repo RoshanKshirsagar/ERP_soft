@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lead Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: sans-serif; padding: 2em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1em; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+        .high { background-color: #e3fcef; }
+        .medium { background-color: #fff4e5; }
+        .low { background-color: #fde2e2; }
+        .score-bar { height: 10px; background-color: #ddd; border-radius: 4px; }
+        .score-fill { height: 10px; background-color: #4caf50; border-radius: 4px; }
+    </style>
+</head>
+<body>
+<h1>Lead Management</h1>
+
+<form method="POST" action="{{ url_for('crm.add_lead') }}">
+    <h3>Add New Lead</h3>
+    <input name="name" placeholder="Name" required>
+    <input name="email" placeholder="Email" required>
+    <input name="source" placeholder="Source" required>
+    <button type="submit">Add Lead</button>
+</form>
+
+<h3>Leads</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th><th>Email</th><th>Source</th><th>Status</th><th>Score</th><th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for lead in leads %}
+        <tr class="{{ 'high' if lead.score > 0.8 else 'medium' if lead.score > 0.5 else 'low' }}">
+            <td>{{ lead.name }}</td>
+            <td>{{ lead.email }}</td>
+            <td>{{ lead.source }}</td>
+            <td>{{ lead.status }}</td>
+            <td>
+                <div class="score-bar">
+                    <div class="score-fill" style="width: {{ (lead.score or 0)*100 }}%"></div>
+                </div>
+                {{ (lead.score or 0) | round(2) }}
+            </td>
+            <td>
+                <form action="{{ url_for('crm.update_lead', lead_id=lead.id) }}" method="POST">
+                    <select name="status">
+                        {% for status in ['New', 'Contacted', 'Qualified', 'Won', 'Lost'] %}
+                            <option value="{{ status }}" {% if lead.status == status %}selected{% endif %}>{{ status }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit">Update</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Lead Visualizations</h3>
+<canvas id="statusChart" width="400" height="200"></canvas>
+<canvas id="scoreChart" width="400" height="200"></canvas>
+
+<script>
+    const leads = {{ leads|tojson }};
+    const statusCounts = {};
+    const scoreBins = [0,0,0,0,0];
+
+    leads.forEach(l => {
+        statusCounts[l.status] = (statusCounts[l.status] || 0) + 1;
+        const s = l.score || 0;
+        const idx = Math.min(Math.floor(s * 5), 4);
+        scoreBins[idx]++;
+    });
+
+    new Chart(document.getElementById('statusChart'), {
+        type: 'pie',
+        data: {
+            labels: Object.keys(statusCounts),
+            datasets: [{
+                label: 'Leads by Status',
+                data: Object.values(statusCounts),
+                backgroundColor: ['#4caf50','#ff9800','#2196f3','#9c27b0','#f44336']
+            }]
+        }
+    });
+
+    new Chart(document.getElementById('scoreChart'), {
+        type: 'bar',
+        data: {
+            labels: ['0-0.2','0.2-0.4','0.4-0.6','0.6-0.8','0.8-1.0'],
+            datasets: [{
+                label: 'Lead Score Distribution',
+                data: scoreBins,
+                backgroundColor: '#3f51b5'
+            }]
+        }
+    });
+</script>
+</body>
+</html>

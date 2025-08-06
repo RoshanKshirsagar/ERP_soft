@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Leave Request</title>
+</head>
+<body>
+    <h1>Add Leave Request</h1>
+    <form method="post">
+        <label>Employee:</label>
+        <select name="employee_id">
+            {% for employee in employees %}
+            <option value="{{ employee.id }}">{{ employee.name }}</option>
+            {% endfor %}
+        </select><br><br>
+        <label>Start Date:</label><input type="date" name="start_date"><br><br>
+        <label>End Date:</label><input type="date" name="end_date"><br><br>
+        <label>Reason:</label><input type="text" name="reason"><br><br>
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>
